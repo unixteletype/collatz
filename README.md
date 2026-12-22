@@ -1,5 +1,5 @@
 # Large Collatz experiments
-Note: credits to https://github.com/imaami for starting this. 
+
 A C and GMP implementation that processes 64 accelerated Collatz iterations per block. Both two-million-bit examples reached 1.
 
 | Starting value | Ordinary steps to 1 |
@@ -10,6 +10,16 @@ A C and GMP implementation that processes 64 accelerated Collatz iterations per 
 ![Bit length over ordinary Collatz steps](large.png)
 
 For a step-by-step example, see [the original Python script](collatz.py) and [its plot starting at 7](collatz.png).
+
+## Credits
+
+Thanks to [@imaami](https://github.com/imaami) for starting the discussion and sharing the C/GMP implementation behind the odd-to-odd benchmark. It uses `mpz_scan1` to count trailing zeros and removes them in a single shift after each odd step.
+
+## Comparing the algorithms
+
+Run `python3 benchmark.py` to build two temporary executables from the same input generator and timing code. Both use `-O3 -march=native`. The benchmark removes trajectory output from both loops and adds step counters to the odd-to-odd version. It checks that each run ends at 1 and matches the ordinary and odd step counts from the original CSV runs.
+
+The timer excludes input generation and the final report. The block algorithm can skip intermediate values, while the odd-to-odd algorithm visits every odd value. The comparison measures time to reach 1 with counts. It does not measure throughput for printing a sequence.
 
 ## Reproduce the runs
 
