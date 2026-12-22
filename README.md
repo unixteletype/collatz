@@ -1,5 +1,5 @@
 # Large Collatz experiments
-
+Note: credits to https://github.com/imaami for starting this. 
 A C and GMP implementation that processes 64 accelerated Collatz iterations per block. Both two-million-bit examples reached 1.
 
 | Starting value | Ordinary steps to 1 |
